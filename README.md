@@ -1265,17 +1265,20 @@ spec:
     - ICEBERG
   storage:
     kind: Managed
-  snapshotRetentionMs: 604800000
+  retentionMs: 604800000
+  errorHandlingMode: LOG
+  errorTopic: myPrefix.topic-errors
 ```
 
 - `metadata.name` must be an existing topic owned by your namespace.
 - `spec.tableFormats` can be `ICEBERG` and/or `DELTA`.
 - `spec.storage.kind` can only be `Managed`.
-- `spec.snapshotRetentionMs` is the maximum age of table snapshots or versions in milliseconds. It is optional
-  and must be at least 86400000 (one day). Confluent defaults to seven days if omitted at creation.
-
-To update retention on an existing Tableflow topic, edit `spec.snapshotRetentionMs` in its manifest.
-Keep the existing table formats and storage kind. Omitting retention on a later apply preserves the stored value.
+- `spec.retentionMs` is the snapshot retention in milliseconds (minimum one day, default seven days).
+- `spec.errorHandlingMode` defines how records that fail materialization are handled:
+  - `SUSPEND` (default) suspends materialization.
+  - `SKIP` skips the records.
+  - `LOG` sends the records to `spec.errorTopic`.
+- `spec.errorTopic` is an existing topic owned by your namespace that receives failed records. It is required with `LOG`.
 
 ### Administrator
 
@@ -1366,11 +1369,6 @@ spec:
         validation-type: ValidString
         validStrings:
           - Managed
-      snapshotRetentionMs:
-        validation-type: Range
-        optional: true
-        min: 86400000
-        max: 604800000
 ```
 
 - `metadata.cluster` is the name of the Kafka cluster. It should refer to a cluster defined in the Ns4Kafka
@@ -1458,7 +1456,6 @@ The `property` field can be:
 - `name` for the Tableflow topic name
 - `tableFormats` for the table formats
 - `storage.kind` for the storage kind
-- `snapshotRetentionMs` for the snapshot retention in milliseconds
 
 ##### Validation Constraint Types
 
