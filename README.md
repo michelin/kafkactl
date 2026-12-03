@@ -1456,6 +1456,8 @@ The `property` field can be:
 - `name` for the Tableflow topic name
 - `tableFormats` for the table formats
 - `storage.kind` for the storage kind
+- `retentionMs` for the snapshot retention in milliseconds
+- `errorHandlingMode` for the error handling mode
 
 ##### Validation Constraint Types
 
@@ -1697,8 +1699,8 @@ spec:
 - `disk/topics** is the maximum size of all topics. It is computed from the sum of _retention.bytes_ * _number of
   partitions_ of all topics.
   Unit of measure accepted is byte (B), kibibyte (KiB), mebibyte (MiB), gibibyte (GiB).
-- `user/consumer_byte_rate` is the consumer network bandwith quota before throttling. Expressed in bytes/sec.
-- `user/producer_byte_rate` is the producer network bandwith quota before throttling. Expressed in bytes/sec.
+- `user/consumer_byte_rate` is the consumer network bandwidth quota before throttling. Expressed in bytes/sec.
+- `user/producer_byte_rate` is the producer network bandwidth quota before throttling. Expressed in bytes/sec.
 
 ## CI/CD
 
