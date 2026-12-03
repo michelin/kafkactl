@@ -1265,11 +1265,20 @@ spec:
     - ICEBERG
   storage:
     kind: Managed
+  retentionMs: 604800000
+  errorHandlingMode: LOG
+  errorTopic: myPrefix.topic-errors
 ```
 
 - `metadata.name` must be an existing topic owned by your namespace.
 - `spec.tableFormats` can be `ICEBERG` and/or `DELTA`.
 - `spec.storage.kind` can only be `Managed`.
+- `spec.retentionMs` is the snapshot retention in milliseconds (minimum one day, default seven days).
+- `spec.errorHandlingMode` defines how records that fail materialization are handled:
+  - `SUSPEND` (default) suspends materialization.
+  - `SKIP` skips the records.
+  - `LOG` sends the records to `spec.errorTopic`.
+- `spec.errorTopic` is an existing topic owned by your namespace that receives failed records. It is required with `LOG`.
 
 ### Administrator
 
