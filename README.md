@@ -1116,6 +1116,7 @@ metadata:
   name: myPrefix.myConnector
 spec:
   connectCluster: myConnectCluster
+  initialState: STOPPED
   config:
     connector.class: myConnectorClass
     tasks.max: '1'
@@ -1126,6 +1127,7 @@ spec:
 
 - `spec.connectCluster` must refer to one of the Kafka Connect clusters authorized in your namespace. It can also refer
   to a Kafka Connect cluster that you have self-deployed or have been granted access to.
+- `spec.initialState` can be `RUNNING` (default), `PAUSED` or `STOPPED`. Only applied at creation.
 - Everything else depend on the connect validation rules associated to your namespace.
 
 <h4 id="connect-cluster-2">Connect Cluster</h4>
