@@ -31,6 +31,8 @@ Kafkactl enables the deployment of Kafka resources to Ns4Kafka using YAML descri
     * [Timeout](#timeout)
     * [Retry](#retry)
 * [Usage](#usage)
+    * [Api Key](#api-key)
+        * [List](#list)
     * [Api Resources](#api-resources)
     * [Apply](#apply)
     * [Auth](#auth)
@@ -52,7 +54,7 @@ Kafkactl enables the deployment of Kafka resources to Ns4Kafka using YAML descri
     * [Get](#get)
     * [Group](#group)
         * [Delete](#delete-1)
-        * [List](#list)
+        * [List](#list-1)
     * [Import](#import)
     * [Reset Offsets](#reset-offsets-1)
     * [Reset Password](#reset-password)
@@ -227,6 +229,7 @@ Options:
   -V, --version   Print version information and exit.
 
 Commands:
+  api-key          Interact with Confluent API keys.
   api-resources    Print the supported API resources on the server.
   apply            Create or update a resource.
   auth             Interact with authentication.
@@ -243,6 +246,49 @@ Commands:
   reset-offsets    Reset consumer group offsets.
   reset-password   Reset a Kafka password.
   subject-config   Interact with subjects config.
+```
+
+### Api Key
+
+The `api-key` command allows you to interact with Confluent API keys.
+
+```console
+Usage: kafkactl api-key [-h] COMMAND
+
+Description: Interact with Confluent API keys.
+
+Options:
+  -h, --help   Show this help message and exit.
+
+Commands:
+  list  List all API keys for the current namespace.
+```
+
+#### List
+
+The `list` command allows you to list the Confluent API keys owned by the Kafka user of the current namespace. Keys of
+other Kafka clusters are not listed.
+
+```console
+Usage: kafkactl api-key list [-hv] [-c=<optionalContext>] [-n=<optionalNamespace>] [-o=<output>]
+
+Description: List all API keys for the current namespace.
+
+Options:
+  -c, --context=<optionalContext>
+                  Override context defined in config.
+  -h, --help      Show this help message and exit.
+  -n, --namespace=<optionalNamespace>
+                  Override namespace defined in config or YAML resources.
+  -o, --output=<output>
+                  Output format (table, yaml, yml).
+  -v, --verbose   Enable the verbose mode.
+```
+
+Example(s):
+
+```console
+kafkactl api-key list
 ```
 
 ### Api Resources
@@ -1643,6 +1689,7 @@ spec:
       - connect-clusters
       - connect-clusters/vaults
       - acls
+      - api-keys
       - consumer-groups
       - consumer-groups/reset
       - streams

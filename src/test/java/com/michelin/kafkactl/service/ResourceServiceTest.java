@@ -1376,6 +1376,56 @@ class ResourceServiceTest {
     }
 
     @Test
+    void shouldListApiKeysSuccess() {
+        Resource apiKeyResource = Resource.builder()
+                .kind("ApiKey")
+                .apiVersion("v1")
+                .metadata(Resource.Metadata.builder()
+                        .name("ABC123")
+                        .creationTimestamp(Date.from(Instant.parse("2000-01-01T01:00:00.00Z")))
+                        .build())
+                .spec(Map.of())
+                .build();
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.listApiKeys(any(), any())).thenReturn(Collections.singletonList(apiKeyResource));
+
+        int actual = resourceService.listApiKeys("namespace", TABLE, cmd.getCommandSpec());
+
+        assertEquals(0, actual);
+        verify(formatService)
+                .displayList("ApiKey", Collections.singletonList(apiKeyResource), TABLE, cmd.getCommandSpec());
+    }
+
+    @Test
+    void shouldListApiKeysWhenEmpty() {
+        CommandLine cmd = new CommandLine(new Kafkactl());
+        StringWriter sw = new StringWriter();
+        cmd.setOut(new PrintWriter(sw));
+
+        when(namespacedClient.listApiKeys(any(), any())).thenReturn(Collections.emptyList());
+
+        int actual = resourceService.listApiKeys("namespace", TABLE, cmd.getCommandSpec());
+
+        assertEquals(0, actual);
+        assertTrue(sw.toString().contains("No API key to display."));
+    }
+
+    @Test
+    void shouldListApiKeysFail() {
+        CommandLine cmd = new CommandLine(new Kafkactl());
+        HttpClientResponseException exception = new HttpClientResponseException("error", HttpResponse.serverError());
+
+        when(namespacedClient.listApiKeys(any(), any())).thenThrow(exception);
+
+        int actual = resourceService.listApiKeys("namespace", TABLE, cmd.getCommandSpec());
+
+        assertEquals(1, actual);
+        verify(formatService).displayError(exception, cmd.getCommandSpec());
+    }
+
+    @Test
     void shouldListGroupsSuccess() {
         Resource groupResource = Resource.builder()
                 .kind("ConsumerGroup")
