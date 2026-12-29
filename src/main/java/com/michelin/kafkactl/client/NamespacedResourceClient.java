@@ -153,6 +153,16 @@ public interface NamespacedResourceClient {
             @QueryValue boolean dryrun);
 
     /**
+     * List all API keys for a namespace.
+     *
+     * @param token The authentication token
+     * @param namespace The namespace
+     * @return The list of API keys
+     */
+    @Get("{namespace}/api-keys")
+    List<Resource> listApiKeys(@Header("Authorization") String token, String namespace);
+
+    /**
      * List all consumer groups for a namespace.
      *
      * @param token The authentication token

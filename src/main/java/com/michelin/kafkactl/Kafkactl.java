@@ -30,6 +30,7 @@ import com.michelin.kafkactl.command.Get;
 import com.michelin.kafkactl.command.Import;
 import com.michelin.kafkactl.command.ResetOffsets;
 import com.michelin.kafkactl.command.ResetPassword;
+import com.michelin.kafkactl.command.apikey.ApiKey;
 import com.michelin.kafkactl.command.auth.Auth;
 import com.michelin.kafkactl.command.config.Config;
 import com.michelin.kafkactl.command.connectcluster.ConnectCluster;
@@ -54,6 +55,7 @@ import picocli.CommandLine.Spec;
 @Command(
         name = "kafkactl",
         subcommands = {
+            ApiKey.class,
             ApiResources.class,
             Apply.class,
             Auth.class,

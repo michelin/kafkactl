@@ -394,6 +394,29 @@ public class ResourceService {
     }
 
     /**
+     * List all API keys for a namespace.
+     *
+     * @param namespace The namespace
+     * @param output The output format
+     * @param commandSpec The command that triggered the action
+     * @return 0 if the command succeeded, 1 otherwise
+     */
+    public int listApiKeys(String namespace, Output output, CommandSpec commandSpec) {
+        try {
+            List<Resource> resources = namespacedClient.listApiKeys(loginService.getAuthorization(), namespace);
+            if (resources != null && !resources.isEmpty()) {
+                formatService.displayList(resources.getFirst().getKind(), resources, output, commandSpec);
+            } else {
+                commandSpec.commandLine().getOut().println("No API key to display.");
+            }
+            return 0;
+        } catch (HttpClientResponseException exception) {
+            formatService.displayError(exception, commandSpec);
+            return 1;
+        }
+    }
+
+    /**
      * List all consumer groups for a namespace.
      *
      * @param namespace The namespace

@@ -19,6 +19,12 @@ kafkactl:
     - "PATTERN:/spec/resourcePatternType"
     - "PERMISSION:/spec/permission"
     - "AGE:/metadata/creationTimestamp%AGO"
+    ApiKey:
+    - "API KEY:/metadata/name"
+    - "NAME:/spec/displayName"
+    - "DESCRIPTION:/spec/description"
+    - "RESOURCE TYPE:/spec/resource/kind"
+    - "AGE:/metadata/creationTimestamp%AGO"
     AuthInfo:
     - "NAMESPACE:/spec/namespace"
     - "VERBS:/spec/verbs"
