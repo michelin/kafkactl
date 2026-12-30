@@ -91,8 +91,8 @@ public class Delete extends DryRunHook {
             commandSpec
                     .commandLine()
                     .getOut()
-                    .println("You are about to potentially delete multiple resources "
-                            + "with wildcard \"" + config.nameConfig.resourceName + "\".\n"
+                    .println("You are about to delete any resource matching \"" + config.nameConfig.resourceName
+                            + "\".\n"
                             + "Rerun the command with option --dry-run to see the resources that will be deleted.\n"
                             + "Rerun the command with option --execute to execute this operation.");
             return 0;
@@ -216,7 +216,7 @@ public class Delete extends DryRunHook {
 
         @Option(
                 names = {"--execute"},
-                description = "This option is mandatory to delete resources with wildcard.")
+                description = "Mandatory to delete resources with wildcard.")
         public boolean confirmed;
     }
 

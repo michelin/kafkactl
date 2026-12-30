@@ -41,7 +41,7 @@ import picocli.CommandLine.Parameters;
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "Get resources by resource type for the current namespace.",
+        description = "Get resources by resource type.",
         parameterListHeading = "%n@|bold Parameters|@:%n",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",

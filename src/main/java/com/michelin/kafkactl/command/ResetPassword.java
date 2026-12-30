@@ -49,7 +49,7 @@ public class ResetPassword extends AuthenticatedHook {
 
     @Option(
             names = {"--execute"},
-            description = "This option is mandatory to change the password")
+            description = "Mandatory to change the password.")
     public boolean confirmed;
 
     @Option(

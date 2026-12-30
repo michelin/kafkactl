@@ -230,7 +230,7 @@ Options:
   -V, --version   Print version information and exit.
 
 Commands:
-  api-key          Interact with Confluent API keys.
+  api-key          Interact with Confluent Cloud API keys.
   api-resources    Print the supported API resources on the server.
   apply            Create or update a resource.
   auth             Interact with authentication.
@@ -241,7 +241,7 @@ Commands:
   delete-records   Delete all records within a topic.
   delete           Delete a resource.
   diff             Get differences between a new resource and a old resource.
-  get              Get resources by resource type for the current namespace.
+  get              Get resources by resource type.
   group            Interact with consumer groups.
   import           Import non-synchronized resources.
   reset-offsets    Reset consumer group offsets.
@@ -251,29 +251,30 @@ Commands:
 
 ### Api Key
 
-The `api-key` command allows you to interact with Confluent API keys.
+The `api-key` command allows you to interact with Confluent Cloud API keys.
 
 ```console
 Usage: kafkactl api-key [-h] COMMAND
 
-Description: Interact with Confluent API keys.
+Description: Interact with Confluent Cloud API keys.
 
 Options:
   -h, --help   Show this help message and exit.
 
 Commands:
-  create  Create an API key for the current namespace. The secret is only displayed once.
-  list    List all API keys for the current namespace.
+  create  Create a Confluent Cloud API key.
+  delete  Delete a Confluent Cloud API key.
+  list    List all Confluent Cloud API keys.
 ```
 
 #### Create
 
-The `create` command allows you to create a Confluent API key owned by the Kafka user of the current namespace.
+The `create` command allows you to create a Confluent Cloud API key.
 
 ```console
 Usage: kafkactl api-key create [-hv] [-c=<optionalContext>] [--description=<description>] [--expires-at=<expiresAt>] [-n=<optionalNamespace>] --name=<name> [-o=<output>] [--scope=<scope>]
 
-Description: Create an API key for the current namespace. The secret is only displayed once.
+Description: Create a Confluent Cloud API key.
 
 Options:
   -c, --context=<optionalContext>
@@ -300,14 +301,45 @@ kafkactl api-key create --name myTableflowKey --scope tableflow
 kafkactl api-key create --name mySchemaRegistryKey --scope schema-registry
 ```
 
+#### Delete
+
+The `delete` command allows you to delete a Confluent Cloud API key.
+
+```console
+Usage: kafkactl api-key delete [-hv] [--dry-run] [--execute] [-c=<optionalContext>] [-n=<optionalNamespace>] <apiKey>
+
+Description: Delete a Confluent Cloud API key.
+
+Parameters:
+      <apiKey>    API key or wildcard matching API keys.
+
+Options:
+  -c, --context=<optionalContext>
+                  Override context defined in config.
+      --dry-run   Does not persist resources. Validate only.
+      --execute   Mandatory to delete API keys.
+  -h, --help      Show this help message and exit.
+  -n, --namespace=<optionalNamespace>
+                  Override namespace defined in config or YAML resources.
+  -v, --verbose   Enable the verbose mode.
+```
+
+Example(s):
+
+```console
+kafkactl api-key delete ABCDEFGHIJKLMNOP --execute
+kafkactl api-key delete "ABC*" --dry-run
+kafkactl api-key delete "ABC*" --execute
+```
+
 #### List
 
-The `list` command allows you to list the Confluent API keys of the current namespace.
+The `list` command allows you to list all Confluent Cloud API keys.
 
 ```console
 Usage: kafkactl api-key list [-hv] [-c=<optionalContext>] [-n=<optionalNamespace>] [-o=<output>]
 
-Description: List all API keys for the current namespace.
+Description: List all Confluent Cloud API keys.
 
 Options:
   -c, --context=<optionalContext>
@@ -593,9 +625,8 @@ Options:
   -v, --verbose              Enable the verbose mode.
 ```
 
-- `connectClusterName`: If defined, this option specifies the name of a Connect cluster to use to vault sensitive
-  connector configuration.
-- `secrets`: This option specifies the clear text to encrypt. You can specify one or more secrets as command arguments.
+- `connectClusterName`: Specifies the name of a Connect cluster to use to vault sensitive connector configuration.
+- `secrets`: Specifies the clear text to encrypt. You can specify one or more secrets as command arguments.
 
 Example(s):
 
@@ -630,8 +661,8 @@ Commands:
   reset-offsets  Reset connector offsets.
 ```
 
-- `action`: This option specifies the action to execute, which can be `pause`, `resume`, `restart`, `stop`
-- `connectors`: This option specifies the list of connector names separated by space or "all" for all connectors.
+- `action`: Specifies the action to execute, which can be `pause`, `resume`, `restart`, `stop`.
+- `connectors`: Specifies the list of connector names separated by space or "all" for all connectors.
 
 Example(s):
 
@@ -746,7 +777,7 @@ Options:
                        Override context defined in config.
       --cascade        Cascade delete related connectors from Ns4Kafka. Only for connect cluster.
       --dry-run        Does not persist resources. Validate only.
-      --execute        This option is mandatory to delete resources with wildcard.
+      --execute        Mandatory to delete resources with wildcard.
   -f, --file=<file>    YAML file or directory containing resources to delete.
       --force          Force deletion for supported resources such as connect clusters and connectors.
   -h, --help           Show this help message and exit.
@@ -811,7 +842,7 @@ The `get` command allows you to retrieve information about one or multiple resou
 ```console
 Usage: kafkactl get [-hv] [--search[=<String=String>[,<String=String>...]]]... [-c=<optionalContext>] [-n=<optionalNamespace>] [-o=<output>] <resourceType> [<resourceName>]
 
-Description: Get resources by resource type for the current namespace.
+Description: Get resources by resource type.
 
 Parameters:
       <resourceType>      Resource type or 'all' to display resources of all types.
@@ -829,9 +860,9 @@ Options:
   -v, --verbose           Enable the verbose mode.
 ```
 
-- `resourceType`: This option specifies one of the managed resources: `topic`, `connector`, `acl`, `schema`, `stream`
+- `resourceType`: Specifies one of the managed resources: `topic`, `connector`, `acl`, `schema`, `stream`
   or `all` to fetch all the resources.
-- `resourceName`: This option specifies the name of the resource to consult.
+- `resourceName`: Specifies the name of the resource to consult.
 
 Example(s):
 
@@ -869,7 +900,7 @@ Options:
   -h, --help   Show this help message and exit.
 
 Commands:
-  list    List all consumer groups for the current namespace.
+  list    List all consumer groups.
   delete  Delete a consumer group.
 ```
 
@@ -905,13 +936,10 @@ kafkactl group delete myConsumerGroup
 
 The `list` command allows you to list the consumer groups owned by the current namespace.
 
-Use the `--external` option to list the consumer groups consuming topics owned by the current namespace but not owned by
-it.
-
 ```console
 Usage: kafkactl group list [-ehv] [-c=<optionalContext>] [-n=<optionalNamespace>] [-o=<output>]
 
-Description: List all consumer groups for the current namespace.
+Description: List all consumer groups.
 
 Options:
   -c, --context=<optionalContext>
@@ -957,9 +985,9 @@ Options:
   -v, --verbose          Enable the verbose mode.
 ```
 
-- `resourceType`: This option specifies the type of resource that you want to import, which can be either `topics`
+- `resourceType`: Specifies the type of resource that you want to import, which can be either `topics`
   or `connectors`.
-- `resourceName`: This option specifies the name of the resource to import.
+- `resourceName`: Specifies the name of the resource to import.
 
 Example(s):
 
@@ -1001,9 +1029,9 @@ Options:
   -v, --verbose              Enable the verbose mode.
 ```
 
-- `--group`: This option specifies one of your consumer group to reset.
-- `--topic/--all-topics`: This option specifies a given topic or all the topics to reset.
-- `method`: This option specifies the reset method, which can
+- `--group`: Specifies one of your consumer groups to reset.
+- `--topic/--all-topics`: Specifies a given topic or all the topics to reset.
+- `method`: Specifies the reset method, which can
   be `--to-earliest`, `--to-latest`, `--to-offset`, `--to-datetime`, `--shift-by`.
 
 Example(s):
@@ -1027,7 +1055,7 @@ Parameters:
 Options:
   -c, --context=<optionalContext>
                           Override context defined in config.
-      --execute           This option is mandatory to change the password
+      --execute           Mandatory to change the password.
   -h, --help              Show this help message and exit.
   -n, --namespace=<optionalNamespace>
                           Override namespace defined in config or YAML resources.
@@ -1145,14 +1173,13 @@ spec:
   description: "myDescription"
 ```
 
-- `metadata.name` must be part of your allowed ACLs. Visit your namespace's ACLs to understand which topics
-  you are allowed to manage.
-- The validation of `spec` properties, and especially `spec.config` properties, depends on the topic validation rules
-  associated with your namespace.
-- `spec.replicationFactor` and `spec.partitions` are immutable and cannot be modified once the topic is created.
-- `spec.tags` represents a list of tags associated with the topic within a Confluent Cloud cluster.
-  You can learn more about using tags in
-  the [Confluent Cloud documentation](https://docs.confluent.io/cloud/current/stream-governance/stream-catalog.html).
+- `metadata.name`: Topic name. Must be part of your allowed ACLs.
+- `spec.replicationFactor`: Number of replicas. Validated against the topic validation rules associated with your
+  namespace. Cannot be modified once the topic is created.
+- `spec.partitions`: Number of partitions. Validated against the topic validation rules associated with your namespace.
+  Cannot be modified once the topic is created.
+- `spec.configs`: Topic configuration. Validated against the topic validation rules associated with your namespace.
+- `spec.tags`: List of tags associated with the topic.
 
 #### ACL
 
@@ -1176,16 +1203,15 @@ spec:
   grantedTo: anotherNamespace
 ```
 
-- `spec.resourceType` can be `TOPIC` or `CONNECT_CLUSTER`.
-- `spec.resourcePatternType` can be `PREFIXED` or `LITERAL`.
-- `spec.permission` can be `READ` or `WRITE`.
-- `spec.grantedTo` must reference a namespace on the same Kafka cluster as yours.
-- `spec.resource` must reference any "sub-resource" that you own. For example, if you own the prefix "abc.", you
-  can grant READ or WRITE access to:
+- `spec.resourceType`: Resource type to grant the ACL on. Can be `TOPIC` or `CONNECT_CLUSTER`.
+- `spec.resourcePatternType`: Resource pattern type. Can be `PREFIXED` or `LITERAL`.
+- `spec.permission`: Permission to grant. Can be `READ` or `WRITE`.
+- `spec.grantedTo`: Namespace to grant the ACL to. Must be on the same Kafka cluster as yours.
+- `spec.resource`: Resource to grant the ACL on. Must be any "sub-resource" that you own. For example, if you own the
+  prefix "abc.", you can grant READ or WRITE access to:
     - The whole prefix: "abc."
     - A sub prefix: "abc.subprefix"
     - A literal topic name: "abc.myTopic"
-- Using this ACL, the namespace `myNamespace` will grant read access to all topics starting with "abc." to the namespace `anotherNamespace`.
 
 <h4 id="connector-2">Connector</h4>
 
@@ -1206,10 +1232,11 @@ spec:
     consumer.override.sasl.jaas.config: o.a.k.s.s.ScramLoginModule required username="<user>" password="<password>";
 ```
 
-- `spec.connectCluster` must refer to one of the Kafka Connect clusters authorized in your namespace. It can also refer
-  to a Kafka Connect cluster that you have self-deployed or have been granted access to.
-- `spec.initialState` can be `RUNNING` (default), `PAUSED` or `STOPPED`. Only applied at creation.
-- Everything else depend on the connect validation rules associated to your namespace.
+- `spec.connectCluster`: Kafka Connect cluster to deploy the connector on. Must be authorized in your namespace,
+  self-deployed by you, or one you have been granted access to.
+- `spec.initialState`: Initial state of the connector. Can be `RUNNING` (default), `PAUSED` or `STOPPED`. Only applied at
+  creation.
+- `spec.config`: Connector configuration. Validated against the connect validation rules associated with your namespace.
 
 <h4 id="connect-cluster-2">Connect Cluster</h4>
 
@@ -1231,15 +1258,14 @@ spec:
   aes256Format: "%s"
 ```
 
-- `metadata.name` should not collide with the name of a Connect cluster declared in the Ns4Kafka configuration.
-  Otherwise, an error message will be thrown.
-- `metadata.aes256Key` and `metadata.aes256Salt` are the AES256 key and salt used to encrypt connector-sensitive
-  configuration, if needed. You can use
-  the [AES256 Config Provider](https://github.com/michelin/michelin-connect-plugins/blob/main/doc/config-providers/aes256-config-provider.md)
-  to encrypt connector-sensitive configuration (such as username, password, etc.) at rest. This provides the ability for
-  your Connect cluster to decrypt it by itself.
-- `metadata.aes256Format` is the AES256 format used to display encrypted connector-sensitive configuration, if needed.
-  The default format is "${aes256:%s}".
+- `metadata.name`: Connect cluster name. Must not collide with the name of a Connect cluster declared in the Ns4Kafka
+  configuration.
+- `spec.aes256Key` and `spec.aes256Salt`: AES256 key and salt used to encrypt connector-sensitive configuration, if
+  needed. Use the
+  [AES256 Config Provider](https://github.com/michelin/michelin-connect-plugins/blob/main/doc/config-providers/aes256-config-provider.md)
+  to encrypt it (such as username, password, etc.) at rest and let your Connect cluster decrypt it by itself.
+- `spec.aes256Format`: AES256 format used to display encrypted connector-sensitive configuration, if needed.
+  Default: `"${aes256:%s}"`.
 - Owners of Connect clusters can authorize other namespaces to deploy connectors on their Connect clusters by giving an
   ACL with the WRITE permission to the grantees.
 
@@ -1256,14 +1282,15 @@ metadata:
   name: myKafkaStreamsApplicationId
 ```
 
-- `metadata.name` must correspond to your Kafka Streams `application.id`.
+- `metadata.name`: Kafka Streams application name. Must correspond to your Kafka Streams `application.id`.
 
 <h4 id="schema-2">Schema</h4>
 
 The `Schema` resource allows you to declare subjects for your schemas. You can either reference a local `avsc` file
 with `spec.schemaFile`, or define your schema directly inline with `spec.schema`.
 
-- `metadata.name` must be the subject name in the Schema Registry. It must follow the naming strategy allowed at the namespace level, which can be one of `TopicNameStrategy`, `RecordNameStrategy`, or `TopicRecordNameStrategy`.
+- `metadata.name`: Subject name in the Schema Registry. Must follow a naming strategy allowed at the namespace level,
+  which can be `TopicNameStrategy`, `RecordNameStrategy`, or `TopicRecordNameStrategy`.
 
 ##### Local file
 
@@ -1353,15 +1380,16 @@ spec:
   errorTopic: myPrefix.topic-errors
 ```
 
-- `metadata.name` must be an existing topic owned by your namespace.
-- `spec.tableFormats` can be `ICEBERG` and/or `DELTA`.
-- `spec.storage.kind` can only be `Managed`.
-- `spec.retentionMs` is the snapshot retention in milliseconds (minimum one day, default seven days).
-- `spec.errorHandlingMode` defines how records that fail materialization are handled:
+- `metadata.name`: Topic name. Must be an existing topic owned by your namespace.
+- `spec.tableFormats`: Table formats. Can be `ICEBERG` and/or `DELTA`.
+- `spec.storage.kind`: Storage kind. Can only be `Managed`.
+- `spec.retentionMs`: Snapshot retention in milliseconds. Minimum one day. Default: seven days.
+- `spec.errorHandlingMode`: Handling of records that fail materialization. Can be:
   - `SUSPEND` (default) suspends materialization.
   - `SKIP` skips the records.
   - `LOG` sends the records to `spec.errorTopic`.
-- `spec.errorTopic` is an existing topic owned by your namespace that receives failed records. It is required with `LOG`.
+- `spec.errorTopic`: Topic receiving failed records. Must be an existing topic owned by your namespace. Required with
+  `LOG`.
 
 ### Administrator
 
@@ -1457,24 +1485,23 @@ spec:
           - Managed
 ```
 
-- `metadata.cluster` is the name of the Kafka cluster. It should refer to a cluster defined in the Ns4Kafka
-  configuration.
-- `spec.kafkaUser` is the Kafka principal. It should refer to an Account ID. It will be used to create ACLs or role
-  bindings on this account.
-- `spec.permissionMode` defines which kind of permissions are created for the namespace: `ACL` for [Kafka ACLs](https://kafka.apache.org/43/security/authorization-and-acls), or `RBAC` for [Confluent Cloud role bindings](https://docs.confluent.io/cloud/current/security/access-control/rbac/overview.html).
+- `metadata.cluster`: Kafka cluster name. Must be a cluster defined in the Ns4Kafka configuration.
+- `spec.kafkaUser`: Kafka principal. Can be a Confluent Cloud service account ID, a Confluent Cloud identity pool ID, or
+  an Apache Kafka user name (e.g. a SASL/SCRAM user). Used to create ACLs or role bindings.
+- `spec.permissionMode`: Kind of permissions created for the namespace. Can be `ACL` for [Kafka ACLs](https://kafka.apache.org/43/security/authorization-and-acls), or `RBAC` for [Confluent Cloud role bindings](https://docs.confluent.io/cloud/current/security/access-control/rbac/overview.html).
   Public ACLs always remain Kafka ACLs. Switching mode keeps the existing permissions.
-- `spec.apiKeyScopes` is the list of scopes allowed when creating Confluent API keys for the namespace, among
+- `spec.apiKeyScopes`: Scopes allowed when creating Confluent Cloud API keys for the namespace. Can be
   `KafkaCluster`, `SchemaRegistry`, `KsqlDB`, `Flink`, `Tableflow`, `Cloud` and `Global`. Default: `KafkaCluster`.
-- `spec.protectionEnabled` is a boolean that defines whether the namespace is protected. Protected namespaces cannot grant public ACLs or grant ACLs to public namespaces. 
-  Protected namespaces can only consume or produce records in protected namespace resources. This field is optional; by default, namespaces are public.
-- `spec.transactionsEnabled` is a boolean that defines whether transactions are allowed for the namespace. If enabled, the transactional ID ACLs will be created based on GROUP ACLs.
-  This field is optional; by default, transactions are enabled.
-- `spec.subjectNameStrategies` is a list of allowed subject name strategies for schemas in the namespace. It can be `TopicNameStrategy`, `RecordNameStrategy`, or `TopicRecordNameStrategy`.
-- `spec.connectClusters` is a list of Kafka Connect clusters. It should refer to a Kafka Connect cluster declared in the
-  Ns4Kafka configuration.
-- `spec.topicValidator` is a list of constraints for topics.
-- `spec.connectValidator` is a list of constraints for connectors.
-- `spec.tableflowTopicValidator` is a list of constraints for Tableflow topics.
+- `spec.protectionEnabled`: Whether the namespace is protected. Protected namespaces cannot grant public ACLs or grant
+  ACLs to public namespaces, and can only consume or produce records in protected namespace resources. Default: `false`.
+- `spec.transactionsEnabled`: Whether transactions are allowed for the namespace. If enabled, the transactional ID ACLs
+  are created based on GROUP ACLs. Default: `true`.
+- `spec.subjectNameStrategies`: Subject name strategies allowed for schemas in the namespace. Can be
+  `TopicNameStrategy`, `RecordNameStrategy`, or `TopicRecordNameStrategy`. Default: `TopicNameStrategy`.
+- `spec.connectClusters`: Kafka Connect clusters of the namespace. Must be declared in the Ns4Kafka configuration.
+- `spec.topicValidator`: Constraints for topics.
+- `spec.connectValidator`: Constraints for connectors.
+- `spec.tableflowTopicValidator`: Constraints for Tableflow topics.
 
 ##### Topic Validation Constraints
 
@@ -1490,19 +1517,19 @@ topicValidator:
 
 The `property` field can be any topic configuration property, or:
 
-- `name` for the topic name
-- `partitions` for the number of partitions
-- `replication.factor` for the replication factor
+- `name`: Topic name.
+- `partitions`: Number of partitions.
+- `replication.factor`: Replication factor.
 
 ##### Connector Validation Constraints
 
 Connector validation constraints define a list of connector properties that must adhere to rules specified by the `validation-type`.
 They are applied using one of the following:
 
-- `spec.connectValidator.validationConstraints` applies to all connectors.
-- `spec.connectValidator.sourceValidationConstraints` applies to source connectors.
-- `spec.connectValidator.sinkValidationConstraints` applies to sink connectors.
-- `spec.connectValidator.classValidationConstraints` applies to connectors of a specific class.
+- `spec.connectValidator.validationConstraints`: Constraints applied to all connectors.
+- `spec.connectValidator.sourceValidationConstraints`: Constraints applied to source connectors.
+- `spec.connectValidator.sinkValidationConstraints`: Constraints applied to sink connectors.
+- `spec.connectValidator.classValidationConstraints`: Constraints applied to connectors of a specific class.
 
 ```yml
 connectValidator:
@@ -1523,7 +1550,7 @@ connectValidator:
 
 The `property` field can be any connector configuration property, or:
 
-- `name` for the connector name
+- `name`: Connector name.
 
 The `connector-class` field can be any valid connector class, such as `io.confluent.connect.jdbc.JdbcSinkConnector`.
 
@@ -1541,11 +1568,11 @@ tableflowTopicValidator:
 
 The `property` field can be:
 
-- `name` for the Tableflow topic name
-- `tableFormats` for the table formats
-- `storage.kind` for the storage kind
-- `retentionMs` for the snapshot retention in milliseconds
-- `errorHandlingMode` for the error handling mode
+- `name`: Tableflow topic name.
+- `tableFormats`: Table formats.
+- `storage.kind`: Storage kind.
+- `retentionMs`: Snapshot retention in milliseconds.
+- `errorHandlingMode`: Error handling mode.
 
 ##### Validation Constraint Types
 
@@ -1566,9 +1593,9 @@ topicValidator:
 ```
 
 The parameters of the `Range` validation type are:
-- `min` (optional): The minimum allowed value for the property.
-- `max` (optional): The maximum allowed value for the property.
-- `optional` (default: `false`): A boolean that indicates whether the property is optional. If set to `true`, the property can be omitted without causing a validation error.
+- `min` (optional): Minimum allowed value for the property.
+- `max` (optional): Maximum allowed value for the property.
+- `optional` (default: `false`): Whether the property can be omitted without causing a validation error.
 
 ###### ValidList
 
@@ -1586,8 +1613,8 @@ topicValidator:
 ```
 
 The parameters of the `ValidList` validation type are:
-- `validStrings`: A list of valid strings that each item in the comma-separated list must match.
-- `optional` (default: `false`): A boolean that indicates whether the property is optional. If set to `true`, the property can be omitted without causing a validation error.
+- `validStrings`: List of valid strings that each item in the comma-separated list must match.
+- `optional` (default: `false`): Whether the property can be omitted without causing a validation error.
 
 ###### ValidString
 
@@ -1605,8 +1632,8 @@ connectValidator:
 ```
 
 The parameters of the `ValidString` validation type are:
-- `validStrings`: A list of valid strings that the property must match.
-- `optional` (default: `false`): A boolean that indicates whether the property is optional. If set to `true`, the property can be omitted without causing a validation error.
+- `validStrings`: List of valid strings that the property must match.
+- `optional` (default: `false`): Whether the property can be omitted without causing a validation error.
 
 ###### NonEmptyString
 
@@ -1634,7 +1661,7 @@ connectValidator:
 ```
 
 The parameters of the `ContainsList` validation type are:
-- `mandatoryStrings`: A list of strings that must be included in the comma-separated list.
+- `mandatoryStrings`: List of strings that must be included in the comma-separated list.
 
 ###### RegexPattern
 
@@ -1650,8 +1677,8 @@ topicValidator:
 ```
 
 The parameters of the `RegexPattern` validation type are:
-- `regex`: A regular expression that the property must match.
-- `strict` (default: `false`): A boolean that indicates whether the regular expression should be applied strictly. If set to `true`, the validation will fail. If set to `false`, the validation will pass throwing a warning.
+- `regex`: Regular expression that the property must match.
+- `strict` (default: `false`): Whether to apply the regular expression strictly. If `true`, a mismatch fails the validation. If `false`, the validation passes with a warning.
 
 ###### CompositeValidator
 
@@ -1672,7 +1699,7 @@ connectValidator:
 ```
 
 The parameters of the `CompositeValidator` validation type are:
-- `validators`: A list of validation rules that the property must satisfy.
+- `validators`: List of validation rules that the property must satisfy.
 
 #### ACL Owner-typed
 
@@ -1697,7 +1724,7 @@ spec:
   grantedTo: myNamespace
 ```
 
-- `resourceType` can be `TOPIC`, `GROUP`, `CONNECT`, or `CONNECT_CLUSTER`.
+- `spec.resourceType`: Resource type to own. Can be `TOPIC`, `GROUP`, `CONNECT`, or `CONNECT_CLUSTER`.
 - Using this ACL, the namespace `myNamespace` will be the owner of topics prefixed by `myPrefix.`. No one else is able to
   modify these resources.
 
@@ -1758,6 +1785,10 @@ spec:
     subjectName: myGitLabGroup
 ```
 
+- `spec.role.resourceTypes`: Resource types the role gives access to.
+- `spec.role.verbs`: HTTP verbs allowed on these resource types. Can be `GET`, `POST`, `PUT`, or `DELETE`.
+- `spec.subject.subjectType`: Type of subject. Can be `GROUP` or `USER`.
+- `spec.subject.subjectName`: Name of the subject.
 - Using this role binding, members of the group `myGitLabGroup` can access the namespace `myNamespace` and are granted permissions to the related Ns4Kafka endpoints.
 
 #### Quota
@@ -1782,14 +1813,13 @@ spec:
   user/producer_byte_rate: 204800
 ```
 
-- `count/topics` is the maximum number of deployable topics.
-- `count/partitions` is the maximum number of deployable partitions.
-- `count/connectors` is the maximum number of deployable connectors.
-- `disk/topics** is the maximum size of all topics. It is computed from the sum of _retention.bytes_ * _number of
-  partitions_ of all topics.
-  Unit of measure accepted is byte (B), kibibyte (KiB), mebibyte (MiB), gibibyte (GiB).
-- `user/consumer_byte_rate` is the consumer network bandwidth quota before throttling. Expressed in bytes/sec.
-- `user/producer_byte_rate` is the producer network bandwidth quota before throttling. Expressed in bytes/sec.
+- `spec.count/topics`: Maximum number of deployable topics.
+- `spec.count/partitions`: Maximum number of deployable partitions.
+- `spec.count/connectors`: Maximum number of deployable connectors.
+- `spec.disk/topics`: Maximum size of all topics. Computed from the sum of _retention.bytes_ * _number of
+  partitions_ of all topics. Accepted units are byte (B), kibibyte (KiB), mebibyte (MiB), and gibibyte (GiB).
+- `spec.user/consumer_byte_rate`: Consumer network bandwidth quota before throttling, in bytes/sec.
+- `spec.user/producer_byte_rate`: Producer network bandwidth quota before throttling, in bytes/sec.
 
 ## CI/CD
 

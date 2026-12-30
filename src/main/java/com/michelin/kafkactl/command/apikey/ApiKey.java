@@ -26,12 +26,12 @@ import picocli.CommandLine.Spec;
 /** API key subcommand. */
 @Command(
         name = "api-key",
-        subcommands = {ApiKeyCreate.class, ApiKeyList.class},
+        subcommands = {ApiKeyCreate.class, ApiKeyDelete.class, ApiKeyList.class},
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         synopsisSubcommandLabel = "COMMAND",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "Interact with Confluent API keys.",
+        description = "Interact with Confluent Cloud API keys.",
         parameterListHeading = "%n@|bold Parameters|@:%n",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",
