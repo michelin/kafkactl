@@ -32,6 +32,7 @@ Kafkactl enables the deployment of Kafka resources to Ns4Kafka using YAML descri
     * [Retry](#retry)
 * [Usage](#usage)
     * [Api Key](#api-key)
+        * [Create](#create)
         * [List](#list)
     * [Api Resources](#api-resources)
     * [Apply](#apply)
@@ -261,7 +262,42 @@ Options:
   -h, --help   Show this help message and exit.
 
 Commands:
-  list  List all API keys for the current namespace.
+  create  Create an API key for the current namespace. The secret is only displayed once.
+  list    List all API keys for the current namespace.
+```
+
+#### Create
+
+The `create` command allows you to create a Confluent API key owned by the Kafka user of the current namespace.
+
+```console
+Usage: kafkactl api-key create [-hv] [-c=<optionalContext>] [--description=<description>] [--expires-at=<expiresAt>] [-n=<optionalNamespace>] --name=<name> [-o=<output>] [--scope=<scope>]
+
+Description: Create an API key for the current namespace. The secret is only displayed once.
+
+Options:
+  -c, --context=<optionalContext>
+                          Override context defined in config.
+      --description=<description>
+                          Description of the API key.
+      --expires-at=<expiresAt>
+                          Last day the API key is valid, in UTC (yyyy-MM-dd).
+  -h, --help              Show this help message and exit.
+  -n, --namespace=<optionalNamespace>
+                          Override namespace defined in config or YAML resources.
+      --name=<name>       Display name of the API key.
+  -o, --output=<output>   Output format (yaml, yml, table).
+      --scope=<scope>     Scope of the API key (kafka-cluster, schema-registry, ksqldb, flink, tableflow, cloud, global).
+  -v, --verbose           Enable the verbose mode.
+```
+
+Example(s):
+
+```console
+kafkactl api-key create --name myKey
+kafkactl api-key create --name myTemporaryKey --description "My API key" --expires-at 2027-01-01
+kafkactl api-key create --name myTableflowKey --scope tableflow
+kafkactl api-key create --name mySchemaRegistryKey --scope schema-registry
 ```
 
 #### List
@@ -1356,6 +1392,9 @@ spec:
   - "TopicNameStrategy"
   - "RecordNameStrategy"
   - "TopicRecordNameStrategy"
+  apiKeyScopes:
+  - "KafkaCluster"
+  - "Tableflow"
   connectClusters:
   - myConnectCluster
   topicValidator:
@@ -1425,6 +1464,8 @@ spec:
   bindings on this account.
 - `spec.permissionMode` defines which kind of permissions are created for the namespace: `ACL` for [Kafka ACLs](https://kafka.apache.org/43/security/authorization-and-acls), or `RBAC` for [Confluent Cloud role bindings](https://docs.confluent.io/cloud/current/security/access-control/rbac/overview.html).
   Public ACLs always remain Kafka ACLs. Switching mode keeps the existing permissions.
+- `spec.apiKeyScopes` is the list of scopes allowed when creating Confluent API keys for the namespace, among
+  `KafkaCluster`, `SchemaRegistry`, `KsqlDB`, `Flink`, `Tableflow`, `Cloud` and `Global`. Default: `KafkaCluster`.
 - `spec.protectionEnabled` is a boolean that defines whether the namespace is protected. Protected namespaces cannot grant public ACLs or grant ACLs to public namespaces. 
   Protected namespaces can only consume or produce records in protected namespace resources. This field is optional; by default, namespaces are public.
 - `spec.transactionsEnabled` is a boolean that defines whether transactions are allowed for the namespace. If enabled, the transactional ID ACLs will be created based on GROUP ACLs.

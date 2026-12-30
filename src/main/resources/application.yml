@@ -21,9 +21,11 @@ kafkactl:
     - "AGE:/metadata/creationTimestamp%AGO"
     ApiKey:
     - "API KEY:/metadata/name"
+    - "SECRET:/spec/secret"
     - "NAME:/spec/displayName"
     - "DESCRIPTION:/spec/description"
     - "RESOURCE TYPE:/spec/resource/kind"
+    - "EXPIRES AT:/spec/expiresAt"
     - "AGE:/metadata/creationTimestamp%AGO"
     AuthInfo:
     - "NAMESPACE:/spec/namespace"
