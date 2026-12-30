@@ -33,6 +33,7 @@ import com.michelin.kafkactl.model.ApiResource;
 import com.michelin.kafkactl.model.Output;
 import com.michelin.kafkactl.model.Resource;
 import com.michelin.kafkactl.model.SubjectCompatibility;
+import com.michelin.kafkactl.model.request.CreateApiKeyRequest;
 import com.michelin.kafkactl.model.request.DeleteResourceRequest;
 import io.confluent.kafka.schemaregistry.avro.AvroSchema;
 import io.confluent.kafka.schemaregistry.client.rest.entities.SchemaReference;
@@ -409,6 +410,33 @@ public class ResourceService {
             } else {
                 commandSpec.commandLine().getOut().println("No API key to display.");
             }
+            return 0;
+        } catch (HttpClientResponseException exception) {
+            formatService.displayError(exception, commandSpec);
+            return 1;
+        }
+    }
+
+    /**
+     * Create an API key for a namespace.
+     *
+     * @param namespace The namespace
+     * @param request The API key creation request
+     * @param output The output format
+     * @param commandSpec The command that triggered the action
+     * @return 0 if the command succeeded, 1 otherwise
+     */
+    public int createApiKey(String namespace, CreateApiKeyRequest request, Output output, CommandSpec commandSpec) {
+        try {
+            HttpResponse<Resource> response =
+                    namespacedClient.createApiKey(loginService.getAuthorization(), namespace, request);
+
+            // Micronaut does not throw exception on 404, so produce a 404 manually
+            if (response.getStatus().equals(HttpStatus.NOT_FOUND)) {
+                throw new HttpClientResponseException(response.reason(), response);
+            }
+
+            formatService.displaySingle(response.body(), output, commandSpec);
             return 0;
         } catch (HttpClientResponseException exception) {
             formatService.displayError(exception, commandSpec);

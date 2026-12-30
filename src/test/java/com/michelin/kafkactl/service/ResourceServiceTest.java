@@ -48,6 +48,7 @@ import com.michelin.kafkactl.client.NamespacedResourceClient;
 import com.michelin.kafkactl.model.ApiResource;
 import com.michelin.kafkactl.model.Resource;
 import com.michelin.kafkactl.model.SubjectCompatibility;
+import com.michelin.kafkactl.model.request.CreateApiKeyRequest;
 import com.michelin.kafkactl.model.request.DeleteResourceRequest;
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.HttpStatus;
@@ -1420,6 +1421,58 @@ class ResourceServiceTest {
         when(namespacedClient.listApiKeys(any(), any())).thenThrow(exception);
 
         int actual = resourceService.listApiKeys("namespace", TABLE, cmd.getCommandSpec());
+
+        assertEquals(1, actual);
+        verify(formatService).displayError(exception, cmd.getCommandSpec());
+    }
+
+    @Test
+    void shouldCreateApiKey() {
+        Resource apiKeyResource = Resource.builder()
+                .kind("ApiKey")
+                .apiVersion("v1")
+                .metadata(Resource.Metadata.builder().name("ABC123").build())
+                .spec(Map.of("secret", "secret"))
+                .build();
+        CreateApiKeyRequest request = new CreateApiKeyRequest("name", null, null, "KafkaCluster");
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.createApiKey(any(), any(), any())).thenReturn(HttpResponse.ok(apiKeyResource));
+
+        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
+
+        assertEquals(0, actual);
+        verify(formatService).displaySingle(apiKeyResource, TABLE, cmd.getCommandSpec());
+    }
+
+    @Test
+    void shouldCreateApiKeyNotFound() {
+        CreateApiKeyRequest request = new CreateApiKeyRequest("name", null, null, "KafkaCluster");
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.createApiKey(any(), any(), any())).thenReturn(HttpResponse.notFound());
+
+        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
+
+        assertEquals(1, actual);
+        verify(formatService)
+                .displayError(
+                        argThat(exception -> exception.getStatus().equals(HttpStatus.NOT_FOUND)),
+                        eq(cmd.getCommandSpec()));
+    }
+
+    @Test
+    void shouldCreateApiKeyFail() {
+        CreateApiKeyRequest request = new CreateApiKeyRequest("name", null, null, "KafkaCluster");
+        HttpClientResponseException exception = new HttpClientResponseException("error", HttpResponse.serverError());
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.createApiKey(any(), any(), any())).thenThrow(exception);
+
+        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
 
         assertEquals(1, actual);
         verify(formatService).displayError(exception, cmd.getCommandSpec());

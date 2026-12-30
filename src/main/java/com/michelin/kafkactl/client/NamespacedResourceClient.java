@@ -19,6 +19,7 @@
 package com.michelin.kafkactl.client;
 
 import com.michelin.kafkactl.model.Resource;
+import com.michelin.kafkactl.model.request.CreateApiKeyRequest;
 import com.michelin.kafkactl.model.request.DeleteResourceRequest;
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Body;
@@ -161,6 +162,18 @@ public interface NamespacedResourceClient {
      */
     @Get("{namespace}/api-keys")
     List<Resource> listApiKeys(@Header("Authorization") String token, String namespace);
+
+    /**
+     * Create an API key for a namespace.
+     *
+     * @param token The authentication token
+     * @param namespace The namespace
+     * @param request The API key creation request
+     * @return The created API key, including its secret
+     */
+    @Post("{namespace}/api-keys")
+    HttpResponse<Resource> createApiKey(
+            @Header("Authorization") String token, String namespace, @Body CreateApiKeyRequest request);
 
     /**
      * List all consumer groups for a namespace.
