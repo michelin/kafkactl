@@ -302,8 +302,7 @@ kafkactl api-key create --name mySchemaRegistryKey --scope schema-registry
 
 #### List
 
-The `list` command allows you to list the Confluent API keys owned by the Kafka user of the current namespace. Keys of
-other Kafka clusters are not listed.
+The `list` command allows you to list the Confluent API keys of the current namespace.
 
 ```console
 Usage: kafkactl api-key list [-hv] [-c=<optionalContext>] [-n=<optionalNamespace>] [-o=<output>]
