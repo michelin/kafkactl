@@ -1479,6 +1479,64 @@ class ResourceServiceTest {
     }
 
     @Test
+    void shouldDeleteApiKeys() {
+        Resource firstApiKey = Resource.builder()
+                .kind("ApiKey")
+                .metadata(Resource.Metadata.builder().name("ABC123").build())
+                .build();
+        Resource secondApiKey = Resource.builder()
+                .kind("ApiKey")
+                .metadata(Resource.Metadata.builder().name("ABC456").build())
+                .build();
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+        StringWriter sw = new StringWriter();
+        cmd.setOut(new PrintWriter(sw));
+
+        when(loginService.getAuthorization()).thenReturn("token");
+        when(namespacedClient.deleteApiKeys("token", "namespace", "ABC*", true))
+                .thenReturn(HttpResponse.ok(List.of(firstApiKey, secondApiKey)));
+        when(formatService.prettifyKind("ApiKey")).thenReturn("Api key");
+
+        int actual = resourceService.deleteApiKeys("namespace", "ABC*", true, cmd.getCommandSpec());
+
+        assertEquals(0, actual);
+        assertTrue(sw.toString().contains("Api key \"ABC123\" deleted."));
+        assertTrue(sw.toString().contains("Api key \"ABC456\" deleted."));
+    }
+
+    @Test
+    void shouldDeleteApiKeysNotFound() {
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.deleteApiKeys(any(), any(), any(), anyBoolean())).thenReturn(HttpResponse.notFound());
+
+        int actual = resourceService.deleteApiKeys("namespace", "ABC123", false, cmd.getCommandSpec());
+
+        assertEquals(1, actual);
+        verify(formatService)
+                .displayError(
+                        argThat(exception -> exception.getStatus().equals(HttpStatus.NOT_FOUND)),
+                        eq("ApiKey"),
+                        eq("ABC123"),
+                        eq(cmd.getCommandSpec()));
+    }
+
+    @Test
+    void shouldDeleteApiKeysFail() {
+        HttpClientResponseException exception = new HttpClientResponseException("error", HttpResponse.serverError());
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+
+        when(namespacedClient.deleteApiKeys(any(), any(), any(), anyBoolean())).thenThrow(exception);
+
+        int actual = resourceService.deleteApiKeys("namespace", "ABC123", false, cmd.getCommandSpec());
+
+        assertEquals(1, actual);
+        verify(formatService).displayError(exception, "ApiKey", "ABC123", cmd.getCommandSpec());
+    }
+
+    @Test
     void shouldListGroupsSuccess() {
         Resource groupResource = Resource.builder()
                 .kind("ConsumerGroup")

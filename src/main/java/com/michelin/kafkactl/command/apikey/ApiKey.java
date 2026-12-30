@@ -26,7 +26,7 @@ import picocli.CommandLine.Spec;
 /** API key subcommand. */
 @Command(
         name = "api-key",
-        subcommands = {ApiKeyCreate.class, ApiKeyList.class},
+        subcommands = {ApiKeyCreate.class, ApiKeyDelete.class, ApiKeyList.class},
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         synopsisSubcommandLabel = "COMMAND",

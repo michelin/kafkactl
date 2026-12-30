@@ -576,7 +576,7 @@ class DeleteTest {
 
         int code = cmd.execute("topics", "*", "-n", "namespace");
         assertEquals(0, code);
-        assertTrue(sw.toString().contains("You are about to potentially delete multiple resources with wildcard"));
+        assertTrue(sw.toString().contains("You are about to delete any resource matching \"*\"."));
         assertTrue(sw.toString()
                 .contains("Rerun the command with option --dry-run to see the resources that will be deleted."));
         assertTrue(sw.toString().contains("Rerun the command with option --execute to execute this operation."));
@@ -593,7 +593,7 @@ class DeleteTest {
 
         int code = cmd.execute("topics", "prefix.topic?", "-n", "namespace");
         assertEquals(0, code);
-        assertTrue(sw.toString().contains("You are about to potentially delete multiple resources with wildcard"));
+        assertTrue(sw.toString().contains("You are about to delete any resource matching \"prefix.topic?\"."));
         assertTrue(sw.toString()
                 .contains("Rerun the command with option --dry-run to see the resources that will be deleted."));
         assertTrue(sw.toString().contains("Rerun the command with option --execute to execute this operation."));
@@ -648,7 +648,7 @@ class DeleteTest {
         int code = cmd.execute("topics", "prefix.topi?", "--execute", "--dry-run", "-n", "namespace");
         assertEquals(0, code);
         assertTrue(sw.toString().contains("Dry run execution."));
-        assertFalse(sw.toString().contains("You are about to potentially delete multiple resources with wildcard"));
+        assertFalse(sw.toString().contains("You are about to delete any resource matching"));
     }
 
     private static DeleteResourceRequest deleteRequest(

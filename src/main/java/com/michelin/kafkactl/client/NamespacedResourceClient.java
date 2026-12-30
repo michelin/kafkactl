@@ -176,6 +176,22 @@ public interface NamespacedResourceClient {
             @Header("Authorization") String token, String namespace, @Body CreateApiKeyRequest request);
 
     /**
+     * Delete the API keys of a namespace.
+     *
+     * @param token The authentication token
+     * @param namespace The namespace
+     * @param name The API key or wildcard matching API keys
+     * @param dryrun Is dry run mode or not?
+     * @return The deleted API keys
+     */
+    @Delete("{namespace}/api-keys{?name,dryrun}")
+    HttpResponse<List<Resource>> deleteApiKeys(
+            @Header("Authorization") String token,
+            String namespace,
+            @QueryValue String name,
+            @QueryValue boolean dryrun);
+
+    /**
      * List all consumer groups for a namespace.
      *
      * @param token The authentication token

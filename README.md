@@ -263,6 +263,7 @@ Options:
 
 Commands:
   create  Create an API key for the current namespace. The secret is only displayed once.
+  delete  Delete API keys of the current namespace.
   list    List all API keys for the current namespace.
 ```
 
@@ -298,6 +299,37 @@ kafkactl api-key create --name myKey
 kafkactl api-key create --name myTemporaryKey --description "My API key" --expires-at 2027-01-01
 kafkactl api-key create --name myTableflowKey --scope tableflow
 kafkactl api-key create --name mySchemaRegistryKey --scope schema-registry
+```
+
+#### Delete
+
+The `delete` command allows you to delete the Confluent API keys of the current namespace. The `--execute` option is required to confirm the deletion. Use the `--dry-run` option to see the API keys that will be deleted.
+
+```console
+Usage: kafkactl api-key delete [-hv] [--dry-run] [--execute] [-c=<optionalContext>] [-n=<optionalNamespace>] <apiKey>
+
+Description: Delete API keys of the current namespace.
+
+Parameters:
+      <apiKey>    API key or wildcard matching API keys.
+
+Options:
+  -c, --context=<optionalContext>
+                  Override context defined in config.
+      --dry-run   Does not persist resources. Validate only.
+      --execute   This option is mandatory to delete API keys.
+  -h, --help      Show this help message and exit.
+  -n, --namespace=<optionalNamespace>
+                  Override namespace defined in config or YAML resources.
+  -v, --verbose   Enable the verbose mode.
+```
+
+Example(s):
+
+```console
+kafkactl api-key delete ABCDEFGHIJKLMNOP --execute
+kafkactl api-key delete "ABC*" --dry-run
+kafkactl api-key delete "ABC*" --execute
 ```
 
 #### List

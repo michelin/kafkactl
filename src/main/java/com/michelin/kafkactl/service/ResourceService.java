@@ -445,6 +445,38 @@ public class ResourceService {
     }
 
     /**
+     * Delete the API keys of a namespace.
+     *
+     * @param namespace The namespace
+     * @param name The API key or wildcard matching API keys
+     * @param dryRun Is dry run mode or not?
+     * @param commandSpec The command that triggered the action
+     * @return 0 if the command succeeded, 1 otherwise
+     */
+    public int deleteApiKeys(String namespace, String name, boolean dryRun, CommandSpec commandSpec) {
+        try {
+            HttpResponse<List<Resource>> response =
+                    namespacedClient.deleteApiKeys(loginService.getAuthorization(), namespace, name, dryRun);
+
+            // Micronaut does not throw exception on 404, so produce a 404 manually
+            if (response.getStatus().equals(HttpStatus.NOT_FOUND)) {
+                throw new HttpClientResponseException(response.reason(), response);
+            }
+
+            response.body()
+                    .forEach(apiKey -> commandSpec
+                            .commandLine()
+                            .getOut()
+                            .println(formatService.prettifyKind(apiKey.getKind()) + " \""
+                                    + apiKey.getMetadata().getName() + "\" deleted."));
+            return 0;
+        } catch (HttpClientResponseException exception) {
+            formatService.displayError(exception, "ApiKey", name, commandSpec);
+            return 1;
+        }
+    }
+
+    /**
      * List all consumer groups for a namespace.
      *
      * @param namespace The namespace
