@@ -36,7 +36,7 @@ import picocli.CommandLine.Option;
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "Create an API key for the current namespace. The secret is only displayed once.",
+        description = "Create a Confluent Cloud API key.",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",
         usageHelpAutoWidth = true)

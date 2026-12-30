@@ -216,7 +216,7 @@ public class Delete extends DryRunHook {
 
         @Option(
                 names = {"--execute"},
-                description = "This option is mandatory to delete resources with wildcard.")
+                description = "Mandatory to delete resources with wildcard.")
         public boolean confirmed;
     }
 

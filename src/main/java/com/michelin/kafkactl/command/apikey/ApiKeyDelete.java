@@ -32,7 +32,7 @@ import picocli.CommandLine.Parameters;
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "Delete API keys of the current namespace.",
+        description = "Delete a Confluent Cloud API key.",
         parameterListHeading = "%n@|bold Parameters|@:%n",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",
@@ -47,7 +47,7 @@ public class ApiKeyDelete extends DryRunHook {
 
     @Option(
             names = {"--execute"},
-            description = "This option is mandatory to delete API keys.")
+            description = "Mandatory to delete API keys.")
     public boolean confirmed;
 
     /**

@@ -31,7 +31,7 @@ import picocli.CommandLine.Spec;
         synopsisHeading = " ",
         synopsisSubcommandLabel = "COMMAND",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "Interact with Confluent API keys.",
+        description = "Interact with Confluent Cloud API keys.",
         parameterListHeading = "%n@|bold Parameters|@:%n",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",

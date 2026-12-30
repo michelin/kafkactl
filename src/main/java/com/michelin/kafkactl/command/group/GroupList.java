@@ -32,7 +32,7 @@ import picocli.CommandLine.Option;
         headerHeading = "@|bold Usage|@:",
         synopsisHeading = " ",
         descriptionHeading = "%n@|bold Description|@: ",
-        description = "List all consumer groups for the current namespace.",
+        description = "List all consumer groups.",
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",
         usageHelpAutoWidth = true)

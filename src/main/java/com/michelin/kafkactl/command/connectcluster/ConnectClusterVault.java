@@ -57,12 +57,12 @@ public class ConnectClusterVault extends AuthenticatedHook {
     public Integer onAuthSuccess() {
         String namespace = getNamespace();
 
-        // if no parameters, list the available connect cluster to vault secrets
+        // If no parameters, list the available connect cluster to vault secrets
         if (connectClusterName.isEmpty()) {
             return resourceService.listAvailableVaultsConnectClusters(namespace, commandSpec);
         }
 
-        // if connect cluster defined but no secrets to encrypt => show error.
+        // If connect cluster defined but no secrets to encrypt => show error.
         if (secrets == null) {
             throw new ParameterException(commandSpec.commandLine(), "No secrets to encrypt.");
         }
