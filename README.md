@@ -1410,6 +1410,7 @@ metadata:
   cluster: myCluster
   labels:
     contacts: namespace.owner@example.com
+    support-group: NAMESPACE-LDAP-GROUP
 spec:
   kafkaUser: kafkaServiceAccount
   permissionMode: ACL
@@ -1486,6 +1487,7 @@ spec:
 ```
 
 - `metadata.cluster`: Kafka cluster name. Must be a cluster defined in the Ns4Kafka configuration.
+- `metadata.labels.support-group`: LDAP group whose members can access the namespace resources in AKHQ.
 - `spec.kafkaUser`: Kafka principal. Can be a Confluent Cloud service account ID, a Confluent Cloud identity pool ID, or
   an Apache Kafka user name (e.g. a SASL/SCRAM user). Used to create ACLs or role bindings.
 - `spec.permissionMode`: Kind of permissions created for the namespace. Can be `ACL` for [Kafka ACLs](https://kafka.apache.org/43/security/authorization-and-acls), or `RBAC` for [Confluent Cloud role bindings](https://docs.confluent.io/cloud/current/security/access-control/rbac/overview.html).
