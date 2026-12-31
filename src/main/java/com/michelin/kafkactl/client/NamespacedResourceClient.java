@@ -169,11 +169,15 @@ public interface NamespacedResourceClient {
      * @param token The authentication token
      * @param namespace The namespace
      * @param request The API key creation request
-     * @return The created API key, including its secret
+     * @param dryrun Is dry run mode or not?
+     * @return The created API key
      */
-    @Post("{namespace}/api-keys")
+    @Post("{namespace}/api-keys{?dryrun}")
     HttpResponse<Resource> createApiKey(
-            @Header("Authorization") String token, String namespace, @Body CreateApiKeyRequest request);
+            @Header("Authorization") String token,
+            String namespace,
+            @Body CreateApiKeyRequest request,
+            @QueryValue boolean dryrun);
 
     /**
      * Delete the API keys of a namespace.

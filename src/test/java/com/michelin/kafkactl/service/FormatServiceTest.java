@@ -98,6 +98,25 @@ class FormatServiceTest {
     }
 
     @Test
+    void shouldNotIndentFirstVisibleColumnWhenFirstColumnIsHidden() {
+        Resource resource = Resource.builder()
+                .kind("ConsumerGroupResetOffsetsResponse")
+                .apiVersion("v1")
+                .spec(Map.of("topic", "prefix.topic", "partition", "0"))
+                .build();
+
+        CommandLine cmd = new CommandLine(new Kafkactl());
+        StringWriter sw = new StringWriter();
+        cmd.setOut(new PrintWriter(sw));
+
+        formatService.displaySingle(resource, TABLE, cmd.getCommandSpec());
+
+        List<String> lines = sw.toString().lines().toList();
+        assertEquals("TOPIC         PARTITION", lines.get(0));
+        assertEquals("prefix.topic  0", lines.get(1));
+    }
+
+    @Test
     void shouldDisplayListTableEmptySpecs() {
         Resource resource = Resource.builder()
                 .kind("Topic")

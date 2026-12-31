@@ -105,7 +105,8 @@ class ApiKeyCreateTest {
     void shouldCreateApiKeyWithNameOnly() {
         when(loginService.doAuthenticate(any(), anyBoolean())).thenReturn(true);
         when(kafkactlProperties.getCurrentNamespace()).thenReturn("namespace");
-        when(resourceService.createApiKey(any(), any(), any(), any())).thenReturn(0);
+        when(resourceService.createApiKey(any(), any(), any(), anyBoolean(), any()))
+                .thenReturn(0);
 
         CommandLine cmd = new CommandLine(apiKeyCreate);
 
@@ -113,13 +114,18 @@ class ApiKeyCreateTest {
         assertEquals(0, code);
         verify(resourceService)
                 .createApiKey(
-                        "namespace", new CreateApiKeyRequest("myKey", null, null, null), TABLE, cmd.getCommandSpec());
+                        "namespace",
+                        new CreateApiKeyRequest("myKey", null, null, null),
+                        TABLE,
+                        false,
+                        cmd.getCommandSpec());
     }
 
     @Test
     void shouldCreateApiKeyWithProvidedOptions() {
         when(loginService.doAuthenticate(any(), anyBoolean())).thenReturn(true);
-        when(resourceService.createApiKey(any(), any(), any(), any())).thenReturn(0);
+        when(resourceService.createApiKey(any(), any(), any(), anyBoolean(), any()))
+                .thenReturn(0);
 
         CommandLine cmd = new CommandLine(apiKeyCreate);
 
@@ -142,6 +148,30 @@ class ApiKeyCreateTest {
                         "namespace",
                         new CreateApiKeyRequest("myKey", "My key", LocalDate.parse("2027-01-01"), "SchemaRegistry"),
                         YAML,
+                        false,
+                        cmd.getCommandSpec());
+    }
+
+    @Test
+    void shouldCreateApiKeyInDryRunMode() {
+        when(loginService.doAuthenticate(any(), anyBoolean())).thenReturn(true);
+        when(kafkactlProperties.getCurrentNamespace()).thenReturn("namespace");
+        when(resourceService.createApiKey(any(), any(), any(), anyBoolean(), any()))
+                .thenReturn(0);
+
+        CommandLine cmd = new CommandLine(apiKeyCreate);
+        StringWriter sw = new StringWriter();
+        cmd.setOut(new PrintWriter(sw));
+
+        int code = cmd.execute("--name", "myKey", "--dry-run");
+        assertEquals(0, code);
+        assertTrue(sw.toString().contains("Dry run execution."));
+        verify(resourceService)
+                .createApiKey(
+                        "namespace",
+                        new CreateApiKeyRequest("myKey", null, null, null),
+                        TABLE,
+                        true,
                         cmd.getCommandSpec());
     }
 }
