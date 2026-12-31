@@ -1438,9 +1438,11 @@ class ResourceServiceTest {
 
         CommandLine cmd = new CommandLine(new Kafkactl());
 
-        when(namespacedClient.createApiKey(any(), any(), any())).thenReturn(HttpResponse.ok(apiKeyResource));
+        when(loginService.getAuthorization()).thenReturn("token");
+        when(namespacedClient.createApiKey("token", "namespace", request, true))
+                .thenReturn(HttpResponse.ok(apiKeyResource));
 
-        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
+        int actual = resourceService.createApiKey("namespace", request, TABLE, true, cmd.getCommandSpec());
 
         assertEquals(0, actual);
         verify(formatService).displaySingle(apiKeyResource, TABLE, cmd.getCommandSpec());
@@ -1452,9 +1454,9 @@ class ResourceServiceTest {
 
         CommandLine cmd = new CommandLine(new Kafkactl());
 
-        when(namespacedClient.createApiKey(any(), any(), any())).thenReturn(HttpResponse.notFound());
+        when(namespacedClient.createApiKey(any(), any(), any(), anyBoolean())).thenReturn(HttpResponse.notFound());
 
-        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
+        int actual = resourceService.createApiKey("namespace", request, TABLE, false, cmd.getCommandSpec());
 
         assertEquals(1, actual);
         verify(formatService)
@@ -1470,9 +1472,9 @@ class ResourceServiceTest {
 
         CommandLine cmd = new CommandLine(new Kafkactl());
 
-        when(namespacedClient.createApiKey(any(), any(), any())).thenThrow(exception);
+        when(namespacedClient.createApiKey(any(), any(), any(), anyBoolean())).thenThrow(exception);
 
-        int actual = resourceService.createApiKey("namespace", request, TABLE, cmd.getCommandSpec());
+        int actual = resourceService.createApiKey("namespace", request, TABLE, false, cmd.getCommandSpec());
 
         assertEquals(1, actual);
         verify(formatService).displayError(exception, cmd.getCommandSpec());

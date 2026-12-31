@@ -18,7 +18,7 @@
  */
 package com.michelin.kafkactl.command.apikey;
 
-import com.michelin.kafkactl.hook.AuthenticatedHook;
+import com.michelin.kafkactl.hook.DryRunHook;
 import com.michelin.kafkactl.model.ApiKeyScope;
 import com.michelin.kafkactl.model.Output;
 import com.michelin.kafkactl.model.request.CreateApiKeyRequest;
@@ -40,7 +40,7 @@ import picocli.CommandLine.Option;
         optionListHeading = "%n@|bold Options|@:%n",
         commandListHeading = "%n@|bold Commands|@:%n",
         usageHelpAutoWidth = true)
-public class ApiKeyCreate extends AuthenticatedHook {
+public class ApiKeyCreate extends DryRunHook {
     @Inject
     @ReflectiveAccess
     private ResourceService resourceService;
@@ -84,6 +84,6 @@ public class ApiKeyCreate extends AuthenticatedHook {
                 description,
                 expiresAt,
                 Optional.ofNullable(scope).map(ApiKeyScope::getValue).orElse(null));
-        return resourceService.createApiKey(getNamespace(), request, output, commandSpec);
+        return resourceService.createApiKey(getNamespace(), request, output, dryRun, commandSpec);
     }
 }

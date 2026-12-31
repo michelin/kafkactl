@@ -423,13 +423,15 @@ public class ResourceService {
      * @param namespace The namespace
      * @param request The API key creation request
      * @param output The output format
+     * @param dryRun Is dry run mode or not?
      * @param commandSpec The command that triggered the action
      * @return 0 if the command succeeded, 1 otherwise
      */
-    public int createApiKey(String namespace, CreateApiKeyRequest request, Output output, CommandSpec commandSpec) {
+    public int createApiKey(
+            String namespace, CreateApiKeyRequest request, Output output, boolean dryRun, CommandSpec commandSpec) {
         try {
             HttpResponse<Resource> response =
-                    namespacedClient.createApiKey(loginService.getAuthorization(), namespace, request);
+                    namespacedClient.createApiKey(loginService.getAuthorization(), namespace, request, dryRun);
 
             // Micronaut does not throw exception on 404, so produce a 404 manually
             if (response.getStatus().equals(HttpStatus.NOT_FOUND)) {

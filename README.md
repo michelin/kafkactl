@@ -272,7 +272,7 @@ Commands:
 The `create` command allows you to create a Confluent Cloud API key.
 
 ```console
-Usage: kafkactl api-key create [-hv] [-c=<optionalContext>] [--description=<description>] [--expires-at=<expiresAt>] [-n=<optionalNamespace>] --name=<name> [-o=<output>] [--scope=<scope>]
+Usage: kafkactl api-key create [-hv] [--dry-run] [-c=<optionalContext>] [--description=<description>] [--expires-at=<expiresAt>] [-n=<optionalNamespace>] --name=<name> [-o=<output>] [--scope=<scope>]
 
 Description: Create a Confluent Cloud API key.
 
@@ -281,6 +281,7 @@ Options:
                           Override context defined in config.
       --description=<description>
                           Description of the API key.
+      --dry-run           Does not persist resources. Validate only.
       --expires-at=<expiresAt>
                           Last day the API key is valid, in UTC (yyyy-MM-dd).
   -h, --help              Show this help message and exit.
@@ -296,6 +297,7 @@ Example(s):
 
 ```console
 kafkactl api-key create --name myKey
+kafkactl api-key create --name myKey --dry-run
 kafkactl api-key create --name myTemporaryKey --description "My API key" --expires-at 2027-01-01
 kafkactl api-key create --name myTableflowKey --scope tableflow
 kafkactl api-key create --name mySchemaRegistryKey --scope schema-registry

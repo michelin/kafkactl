@@ -304,9 +304,14 @@ public class FormatService {
                         IntStream.range(0, columns.size()).boxed().toList();
             }
 
+            // The first visible column is never indented, even when the columns before it are hidden
+            int firstVisibleIndex = nonEmptyColumnIndices.getFirst();
             Help.Column[] sizedColumns = nonEmptyColumnIndices.stream()
-                    .map(columns::get)
-                    .map(column -> new Help.Column(column.size, column.indent, Help.Column.Overflow.SPAN))
+                    .map(i -> {
+                        PrettyTextTableColumn column = columns.get(i);
+                        int indent = i == firstVisibleIndex ? 0 : column.indent;
+                        return new Help.Column(column.size - column.indent + indent, indent, Help.Column.Overflow.SPAN);
+                    })
                     .toArray(Help.Column[]::new);
 
             Help.TextTable textTable = Help.TextTable.forColumns(Help.defaultColorScheme(Help.Ansi.AUTO), sizedColumns);
