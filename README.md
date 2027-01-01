@@ -1812,6 +1812,7 @@ spec:
   count/topics: 10
   count/partitions: 60
   count/connectors: 5
+  count/api-keys: 5
   disk/topics: 500MiB
   user/consumer_byte_rate: 204800
   user/producer_byte_rate: 204800
@@ -1820,6 +1821,7 @@ spec:
 - `spec.count/topics`: Maximum number of deployable topics.
 - `spec.count/partitions`: Maximum number of deployable partitions.
 - `spec.count/connectors`: Maximum number of deployable connectors.
+- `spec.count/api-keys`: Maximum number of Confluent Cloud API keys. Confluent Cloud only.
 - `spec.disk/topics`: Maximum size of all topics. Computed from the sum of _retention.bytes_ * _number of
   partitions_ of all topics. Accepted units are byte (B), kibibyte (KiB), mebibyte (MiB), and gibibyte (GiB).
 - `spec.user/consumer_byte_rate`: Consumer network bandwidth quota before throttling, in bytes/sec.
