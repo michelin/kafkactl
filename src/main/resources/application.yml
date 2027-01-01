@@ -101,6 +101,7 @@ kafkactl:
     - "COUNT/PARTITIONS:/spec/countPartition"
     - "DISK/TOPICS:/spec/diskTopic"
     - "COUNT/CONNECTORS:/spec/countConnector"
+    - "COUNT/API KEYS:/spec/countApiKey"
     - "USER/CONSUMER BYTE RATE:/spec/consumerByteRate"
     - "USER/PRODUCER BYTE RATE:/spec/producerByteRate"
     RoleBinding:
